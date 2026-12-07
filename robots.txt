@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://clinicajuanpablo2do.com/sitemap.xml
