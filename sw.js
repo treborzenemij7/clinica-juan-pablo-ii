@@ -3,7 +3,7 @@
    Caché estática 100 % segura: solo recursos públicos de la interfaz.
    CERO almacenamiento de datos clínicos o personales de pacientes.
    ========================================================================== */
-const CACHE_NAME = 'jpii-mobile-pwa-v2';
+const CACHE_NAME = 'jpii-mobile-pwa-v3';
 const PRECACHE_URLS = [
   './',
   './app.html',
