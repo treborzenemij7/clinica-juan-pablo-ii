@@ -75,3 +75,14 @@ Antes de concluir cualquier cambio o crear un commit, verifica obligatoriamente:
 ## 5. Despliegue Estático Gratuito
 - Mantén compatibilidad 100 % con hosting estático gratuito (GitHub Pages / Netlify / Cloudflare Pages), incluyendo flujo CI/CD reproducible (`.github/workflows/deploy-pages.yml`) y soporte PWA básico (`manifest.webmanifest`).
 ```
+
+---
+
+## 🛡️ Antigravity Security Harness (`.agents/` — Nivel 2: Solo Fase 1)
+
+- **Compuerta determinista `PreToolUse` (`.agents/hooks.json` + `.agents/scripts/security-guard.mjs`):**
+  - **`deny`:** comandos destructivos (`rm -rf`, PowerShell `Remove-Item -Recurse -Force`, `git push --force`, `git reset --hard`), instaladores ciegos (`curl | bash`, `irm | iex`), lectura de `.env*`/credenciales y fuga de secretos.
+  - **`force_ask` (HITL):** `sudo`/`chmod`/`chown`, cambios IAM/billing/borrado en nube y escritura sobre `.env*`.
+- **Política clínica estricta (sin Fase 2 de memoria automática):** No habilitar captura automática de memoria persistente (`agentmemory`/`OpenViking`) en este repositorio para eliminar cualquier riesgo de retención accidental de datos clínicos o PII.
+- **Skills curadas (`.agents/skills/`):** `diagram-design` + 5 skills defensivas (`securing-agentic-ai-tool-invocation`, `auditing-mcp-servers-for-tool-poisoning`, `detecting-indirect-prompt-injection`, `implementing-secret-scanning-with-gitleaks`, `detecting-aws-credential-exposure-with-trufflehog`).
+- **Verification Gates:** Probar siempre en rojo el Security Gate antes de confiar en verde y no ocultar exit codes detrás de pipes (`cmd | head`).
